@@ -5,6 +5,7 @@ const TILE_SIZE: u32 = 64; // 64x64 tiles
 const WALK_FRAMES: usize = 9; // 9 columns per walking row (look at spritesheet and see the 4 rows that have 9 columns)
 const MOVE_SPEED: f32 = 140.0; // pixels per second
 const ANIM_DT: f32 = 0.1; // seconds per frame (~10 fps)
+const PLAYER_Z: f32 = 20.0; // prioritizes player sprite on z-axis so it renders above other tiles
 
 #[derive(Component)]
 struct Player;
@@ -48,7 +49,8 @@ fn spawn_player(
 
     commands.spawn((
         Sprite::from_atlas_image(texture, TextureAtlas { layout, index: start_index }),
-        Transform::from_translation(Vec3::ZERO),
+        // use PLAYER_Z to render player above other tiles and also scale player model slightly down
+        Transform::from_translation(Vec3::new(0., 0., PLAYER_Z)).with_scale(Vec3::splat(0.8)),
         Player,
         AnimationState { facing, moving: false, was_moving: false },
         AnimationTimer(Timer::from_seconds(ANIM_DT, TimerMode::Repeating)),
